@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Fishburn’s regular-polygon threshold with an explicit cutoff"
+  description: >-
+    For n ≥ 10^900 let M = ⌈n/2⌉. A set of n points in strictly convex
+    position in the Euclidean plane that determines fewer than ⌊3M/2⌋ − 1
+    different distances lies among the vertices of a regular polygon.
+    This threshold is sharp. Every extremal counterexample consists of
+    two interlaced concentric regular M-gons at a specified ratio of radii,
+    with one vertex deleted if n is odd. The formalization gives the exact
+    largest allowance above ⌊n/2⌋, and a sufficient size bound for each
+    prescribed allowance. The least possible cutoff remains undetermined.
+  authors: ["Zikang Zhong"]
+  responsible_maintainers: ["Zikang Zhong"]
+  license: "Apache-2.0"
+  repository_url: "https://github.com/acrobat-bit/fishburn-lean"
+classification:
+  arxiv: ["math.MG", "math.CO"]
+  msc2020: ["52C10"]
+sources:
+  - title: "Convex polygons with few intervertex distances"
+    type: "paper"
+    authors: ["Peter Fishburn"]
+    location: "https://doi.org/10.1016/0925-7721(94)00020-V"
+    relationship: "background"
+    note: >-
+      Computational Geometry 5 (1995), 65–93. Proposition 1 and §6 give
+      the setting and the question on the growth of the allowance.
+      The comparison uses a page-specific secondary transcription linked in the README.
+  - title: "Fishburn’s regular-polygon threshold for all sufficiently large orders"
+    type: "other"
+    authors: ["jeanfelixM"]
+    location: "https://github.com/jeanfelixM/open-math-agents/blob/21a60438428c648c1628e4da329c0d1feb13df8c/research/erdos-132/new-motion/fishburn-exact.md"
+    relationship: "independently-proves"
+    note: >-
+      This public manuscript from 2 December 2026 gives the eventual
+      threshold and equality cases. The present Lean proof uses its own
+      argument with overlapping 3 by 5 distance tables.
+  - title: "The regular-polygon threshold for intervertex distances"
+    type: "other"
+    authors: ["Cinna Davis"]
+    location: "https://github.com/1337isnot1337/solved-conjectures/blob/906a85eae5a6c26065a3c68690353ec405da7e92/research/fishburn-polygon-rigidity/proof.md"
+    relationship: "independently-proves"
+    note: >-
+      The threshold and extremal configurations agree for sufficiently large
+      n. The broader inverse theorem and the manuscript's proof are outside
+      the scope of this formalization.
+  - title: "Lean 4 formalization of Fishburn’s exact regular-polygon threshold with an explicit cutoff"
+    type: "web discussion"
+    authors: ["Zikang Zhong"]
+    location: "https://github.com/1337isnot1337/solved-conjectures/issues/1774"
+    relationship: "other"
+    note: >-
+      The original AI-assisted proof archive was published by acrobat-bit
+      on 12 December 2026. This repository packages that same development.
+related_formalizations:
+  - id: "https://github.com/dwijm12/erdos-132/tree/83ad87b6d1ca47cb606b9518ca75f7042833d17f/part-2/lean"
+    relationship: "adapts"
+    note: >-
+      Dwij Mehta’s formalization of Erdős problem 132, second question,
+      supplies geometric and counting lemmas. See NOTICE.md for the 31
+      imported modules and the adaptations in Radial, Lower and Incidence.
+automation:
+  methods:
+    - method: "agent"
+      framework: "Codex"
+      tool_setup: >-
+        AI agents did the mathematical work and produced the Lean development
+        under the maintainer's direction. Codex also prepared the Palomar
+        statements, proof projections, documentation and verification workflow.
+        The exact model history for the original proof is unavailable.
+  notes: >-
+    Zikang Zhong initiated the project and is responsible for releasing the
+    formalization. The proof has not been certified by a human referee.
+review:
+  status: "agent-reviewed"
+  reviewers: ["Claude (solved-conjectures repository agent)"]
+  notes: >-
+    The review covers the original issue archive. The agent reported a
+    rebuild, a check of the main theorems' axioms and a comparison of the
+    expanded statement with the written result. The new Palomar interface
+    was added afterwards. See https://github.com/1337isnot1337/solved-conjectures/issues/1774#issuecomment-7684920675

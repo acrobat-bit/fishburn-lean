@@ -1,0 +1,9 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Fishburn.polygon_threshold",
+    "Fishburn.unbounded_allowance"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

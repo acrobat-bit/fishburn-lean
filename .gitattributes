@@ -1,0 +1,8 @@
+# Preserve the reviewed modules byte-for-byte, including their original line endings.
+Fishburn.lean -text
+Fishburn/*.lean -text
+RareDistances/*.lean -text
+RareDistances/LICENSE -text
+NOTICE.md -text
+lake-manifest.json -text
+lean-toolchain -text
